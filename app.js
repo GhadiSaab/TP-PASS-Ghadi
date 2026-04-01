@@ -1,9 +1,11 @@
 const express = require('express');
+const morgan = require('morgan');
 const todosRouter = require('./routes/todos');
 const healthRouter = require('./routes/health');
 
 const app = express();
 
+app.use(morgan('combined'));
 app.use(express.json());
 
 app.use(healthRouter);
