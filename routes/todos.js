@@ -1,6 +1,6 @@
 const { Router } = require('express');
 const { pool } = require('../db');
-const { addClient, broadcast, clientCount } = require('../sse');
+const { addClient, publish, clientCount } = require('../sse');
 
 const router = Router();
 
@@ -115,7 +115,7 @@ router.post('/todos/:id/notify', async (req, res, next) => {
     if (result.rows.length === 0) {
       return res.status(404).json({ error: 'Todo not found' });
     }
-    broadcast(result.rows[0]);
+    await publish(result.rows[0]);
     res.json({ message: 'Alerte envoyée', listeners: clientCount() });
   } catch (err) {
     next(err);

@@ -1,4 +1,6 @@
-// In-memory set of SSE response objects
+const { pool } = require('./db');
+
+// In-memory set of SSE response objects for this instance
 const clients = new Set();
 
 function addClient(res) {
@@ -6,6 +8,7 @@ function addClient(res) {
   res.on('close', () => clients.delete(res));
 }
 
+// Broadcast to all SSE clients connected to THIS instance
 function broadcast(todo) {
   const payload = JSON.stringify({
     id: todo.id,
@@ -18,8 +21,19 @@ function broadcast(todo) {
   }
 }
 
+// Publish via PostgreSQL NOTIFY so ALL instances receive and broadcast
+async function publish(todo) {
+  const payload = JSON.stringify({
+    id: todo.id,
+    title: todo.title,
+    status: todo.status,
+    due_date: todo.due_date,
+  });
+  await pool.query(`SELECT pg_notify('todo_alerts', $1)`, [payload]);
+}
+
 function clientCount() {
   return clients.size;
 }
 
-module.exports = { addClient, broadcast, clientCount };
+module.exports = { addClient, broadcast, publish, clientCount };
