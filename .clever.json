@@ -1,0 +1,12 @@
+{
+  "apps": [
+    {
+      "app_id": "app_2f75dca9-c3a7-47eb-8a14-0ed71f65b55f",
+      "org_id": "user_40a4fefa-168a-46e5-8191-7a90ca8d5ec4",
+      "deploy_url": "https://push-n3-par-clevercloud-customers.services.clever-cloud.com/app_2f75dca9-c3a7-47eb-8a14-0ed71f65b55f.git",
+      "git_ssh_url": "git+ssh://git@push-n3-par-clevercloud-customers.services.clever-cloud.com/app_2f75dca9-c3a7-47eb-8a14-0ed71f65b55f.git",
+      "name": "todo-Ghadi",
+      "alias": "todo-Ghadi"
+    }
+  ]
+}
